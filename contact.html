@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+     <header>
+      <h1 data-testid="test-user-name" aria-label="User Name">Contact Me</h1>
+      <a href="index.html"><li>Home</li></a>
+      <a href="about.html"><li>About-us</li></a>
+    </header>
+    <main>
+    <form id="contact-form" novalidate>
+      <div data-testid="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" data-testid="test-contact-name" aria-describedby="name-error">
+        <span id="name-error" data-testid="test-contact-error-name" role="alert"></span>
+      </div>
+
+    
+      <div data-testid="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" data-testid="test-contact-email" aria-describedby="email-error">
+        <span id="email-error" data-testid="test-contact-error-email" role="alert"></span>
+      </div>
+
+      <div data-testid="field">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" data-testid="test-contact-subject" aria-describedby="subject-error">
+        <span id="subject-error" data-testid="test-contact-error-subject" role="alert"></span>
+      </div>
+
+      <div data-testid="field">
+        <label for="message">Message</label>
+        <textarea id="message" data-testid="test-contact-message" aria-describedby="message-error"></textarea>
+        <span id="message-error" data-testid="test-contact-error-message" role="alert"></span>
+      </div>
+
+      <a href="oparachidera344@gmail.com"><button type="submit" data-testid="test-contact-submit">Send</button></a>
+
+      <div id="success" data-testid="test-contact-success" role="status" hidden>
+        Your message has been sent successfully!
+      </div>
+    </form>
+    </main>
+  <script>
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  clearErrors();
+  const name = document.getElementById('name');
+  const email = document.getElementById('email');
+  const subject = document.getElementById('subject');
+  const message = document.getElementById('message');
+  let valid = true;
+
+  if (!name.value.trim()) {
+    showError(name, 'Name is required', 'name-error');
+    valid = false;
+  }
+
+  if (!email.value.trim()) {
+    showError(email, 'Email is required', 'email-error');
+    valid = false;
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+    showError(email, 'Enter a valid email', 'email-error');
+    valid = false;
+  }
+
+  if (!subject.value.trim()) {
+    showError(subject, 'Subject is required', 'subject-error');
+    valid = false;
+  }
+
+  if (!message.value.trim()) {
+    showError(message, 'Message is required', 'message-error');
+    valid = false;
+  } else if (message.value.length < 10) {
+    showError(message, 'Message must be at least 10 characters', 'message-error');
+    valid = false;
+  }
+
+  if (valid) {
+    document.getElementById('success').hidden = false;
+    // TODO: send data to server
+    this.reset();
+  }
+});
+
+function showError(input, msg, errorId) {
+  const errorSpan = document.getElementById(errorId);
+  errorSpan.textContent = msg;
+  input.setAttribute('aria-invalid', 'true');
+  input.focus();
+}
+
+function clearErrors() {
+  document.querySelectorAll('span[role="alert"]').forEach(span => span.textContent = '');
+  document.querySelectorAll('input, textarea').forEach(el => el.setAttribute('aria-invalid', 'false'));
+  document.getElementById('success').hidden = true;
+}
+
+  </script>
+</body>
+</html>
